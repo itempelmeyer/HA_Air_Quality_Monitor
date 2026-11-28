@@ -1,0 +1,7 @@
+.pio/
+/bsec-sdk/
+.vscode/
+.idea/
+secrets.h
+include/secrets.h
+
