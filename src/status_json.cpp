@@ -1,6 +1,7 @@
 #include "status_json.h"
 #include "app_state.h"
 #include "config.h"
+#include "firmware_info.h"
 #include <ESP.h>
 #include <WiFi.h>
 #include <esp_system.h>
@@ -16,7 +17,10 @@ namespace StatusJson {
 String build() {
     SensorReadings s = AppState::sensor();
     String json; json.reserve(1400);
-    json += "{\"device\":{\"name\":\"" + String(Config::DEVICE_NAME) + "\",\"hostname\":\"" + Config::HOSTNAME + "\"},";
+    json += "{\"device\":{\"name\":\"" + String(Config::DEVICE_NAME) + "\",\"hostname\":\"" + Config::HOSTNAME + "\",\"firmware_version\":";
+    addEscaped(json, FirmwareInfo::current().version);
+    json += ",\"firmware_product\":"; addEscaped(json, FirmwareInfo::current().product);
+    json += ",\"firmware_trial\":" + String(FirmwareInfo::trialPending() ? "true" : "false") + "},";
     json += "\"sensor\":{\"connected\":" + String(s.connected ? "true" : "false") + ",\"valid\":" + String(s.dataValid ? "true" : "false");
     json += ",\"temperature_c\":"; addFloat(json, s.temperatureC, 2);
     json += ",\"humidity_pct\":"; addFloat(json, s.humidityPct, 2);

@@ -101,7 +101,7 @@ void publishError(const String &message) {
 void publishSample(const bme68xData &data, float pressureHpa) {
     readings.temperatureC = data.temperature;
     readings.humidityPct = data.humidity;
-    readings.pressureHpa = pressureHpa;
+    readings.pressureHpa = pressureHpa + Config::PRESSURE_OFFSET_HPA;
     readings.gasResistanceKohm = data.gas_resistance / 1000.0f;
     readings.supplyVoltage = readSupplyVoltage();
     readings.dataValid = true;

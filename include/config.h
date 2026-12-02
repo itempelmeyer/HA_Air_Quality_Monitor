@@ -1,6 +1,8 @@
 #pragma once
 #include <Arduino.h>
 
+#define AIR_QUALITY_FIRMWARE_VERSION "1.0.2"
+
 namespace Config {
 constexpr char HOSTNAME[] = "air-quality-monitor";
 constexpr char DEVICE_NAME[] = "Air Quality Monitor";
@@ -15,6 +17,8 @@ constexpr int I2C_SCL_PIN = 23;  // D5
 #endif
 constexpr uint32_t I2C_FREQUENCY_HZ = 100000;
 constexpr uint8_t BME688_ADDRESS = 0x77;
+// Added to the reported station pressure. Use a reference at the same elevation.
+constexpr float PRESSURE_OFFSET_HPA = 257.0f;
 // GPIO3 LOW enables RF switch control; GPIO14 HIGH selects U.FL.
 constexpr int ANTENNA_SWITCH_ENABLE_PIN = 3;
 constexpr int ANTENNA_SELECT_PIN = 14;

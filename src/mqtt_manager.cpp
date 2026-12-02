@@ -1,5 +1,6 @@
 #include "mqtt_manager.h"
 #include "config.h"
+#include "firmware_info.h"
 #include "network_manager.h"
 #include "secrets.h"
 #include "status_json.h"
@@ -17,7 +18,7 @@ void discovery(const char *object, const char *name, const char *valueTemplate, 
     if (unit && *unit) payload += "\"unit_of_meas\":\"" + String(unit) + "\",";
     if (deviceClass) payload += "\"dev_cla\":\"" + String(deviceClass) + "\",";
     if (stateClass) payload += "\"stat_cla\":\"" + String(stateClass) + "\",";
-    payload += "\"avty_t\":\"" + topic("availability") + "\",\"dev\":{\"ids\":[\"air_quality_monitor\"],\"name\":\"" + Config::DEVICE_NAME + "\",\"mdl\":\"XIAO ESP32-C6 + ENV Pro\",\"mf\":\"DIY\"}}";
+    payload += "\"avty_t\":\"" + topic("availability") + "\",\"dev\":{\"ids\":[\"air_quality_monitor\"],\"name\":\"" + Config::DEVICE_NAME + "\",\"mdl\":\"ESP32 + ENV Pro\",\"mf\":\"DIY\",\"sw_version\":\"" + FirmwareInfo::current().version + "\"}}";
     mqtt.publish((String("homeassistant/sensor/air_quality_monitor/") + object + "/config").c_str(), payload.c_str(), true);
 }
 void publishDiscovery() {

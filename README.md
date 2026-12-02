@@ -101,6 +101,28 @@ The page is embedded in firmware—no cloud or CDN is required. It polls every t
 
 “Loop load” is time spent in this firmware's main-loop handlers, useful for finding blocking application work. It is not whole-chip utilization because radio/RTOS background tasks are excluded. Chip temperature is silicon temperature, not ambient. The ESP32 has no direct board-power measurement.
 
+## Firmware updates over Wi-Fi
+
+Set `OTA_USERNAME` and `OTA_PASSWORD` in the ignored root `secrets.h` using
+`include/secrets.example.h` as a template, then flash once over USB. The
+dashboard shows the installed version and links to **Update firmware**. Select
+the `firmware.bin` for the same environment that is installed:
+
+- XIAO ESP32-C6: `.pio/build/seeed_xiao_esp32c6/firmware.bin`
+- ESP32-WROOM-32U: `.pio/build/esp32_wroom_32u/firmware.bin`
+- XIAO BSEC3: `.pio/build/seeed_xiao_esp32c6_bsec/firmware.bin`
+
+Set `AIR_QUALITY_FIRMWARE_VERSION` in `include/config.h` before a release. The
+browser and device validate the embedded product/board descriptor, and the
+device validates the complete ESP image before changing boot slots. This is a
+compatibility check, not cryptographic proof of origin.
+
+New firmware boots as a 45-second trial and is confirmed only after five
+seconds, Wi-Fi connectivity, and a fresh valid BME688 sample. A reset or trial
+timeout before confirmation rolls back when a previous slot is available. The
+updater uses HTTP Basic authentication over plain HTTP; expose it only on a
+trusted LAN and retain USB access for recovery.
+
 ## Project layout
 
 ```text

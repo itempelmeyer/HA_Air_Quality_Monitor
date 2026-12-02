@@ -8,6 +8,7 @@ document.querySelector('#graph-legend').innerHTML = fields.map(([, label], index
 let previousCount = 0;
 let previousUptime = 0;
 function render(d){
+document.querySelector('#firmware-version').textContent='Firmware '+(d.device.firmware_version||'unknown')+(d.device.firmware_trial?' (trial)':'');
 const age=d.sensor.sample_age_ms;
 document.querySelector('#last-updated').textContent = Number.isFinite(age) && d.sensor.sample_count
     ? 'Last updated: ' + new Date(Date.now() - age).toLocaleString()
@@ -97,5 +98,6 @@ function draw() {
     });
 }
 async function update(){try{const r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)throw Error(r.status);render(await r.json())}catch(e){indicator.textContent='Offline'}}setInterval(update,3000);addEventListener('resize',draw);update();
+const firmwareVersion=document.createElement('small');firmwareVersion.id='firmware-version';document.querySelector('header > div').append(document.createElement('br'),firmwareVersion);const updateButton=document.createElement('button');updateButton.type='button';updateButton.textContent='Update firmware';updateButton.addEventListener('click',()=>location.assign('/update'));document.querySelector('main').append(updateButton);
 </script></body></html>)HTML";
 
